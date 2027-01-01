@@ -4,7 +4,7 @@ It is a Bally Professional Arcade, or Astrocade : a Z80 at 1.79MHz, 160 x 102 pi
 
 ## Playing
 
-1. Put a cartridge in, with F7, or leave it empty for Gunfight, Checkmate, the calculator and Scribbling, which are built in.
+1. Put a cartridge in, with "Cartridge" in the menu (Print Screen), or leave it empty for Gunfight, Checkmate, the calculator and Scribbling, which are built in.
 2. Press the number of the game on the menu.
 3. Most ask how many players, how hard, or how long. Press a number. If it waits, as it might have more digits, press `=`, which is also **Return on the numeric keypad**.
 4. To choose another, press the console's RESET button, which is **Delete** or **Backspace**.
@@ -79,7 +79,7 @@ It needs a C compiler, CMake and SDL3. `build/astrocade --help` lists the option
 
 ## Cartridges
 
-F7 lists them. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are plain copies of the ROM, `.bin`, `.rom` or `.bal`. A file in red isn't one, and it says why.
+"Cartridge", in the menu, lists them. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are plain copies of the ROM, `.bin`, `.rom` or `.bal`. A file in red isn't one, and it says why.
 
 It looks in `/software/bally-astrocade` first. The last one chosen here is in again the next time, until "Take it out".
 
@@ -87,10 +87,10 @@ It looks in `/software/bally-astrocade` first. The last one chosen here is in ag
 
 | | |
 | --- | --- |
-| Print Screen, F10 | The menu |
-| F7 | The cartridges |
+| Print Screen | The menu |
 | Delete, Backspace | The console's RESET button |
 | Scroll Lock | The debugger |
+| Ctrl-F12 | Turbo : as fast as it will go, and back to normal |
 | Ctrl-Escape | Restart, as if it was turned off and on |
 
 ## The menu

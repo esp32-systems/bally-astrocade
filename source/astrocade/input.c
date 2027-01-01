@@ -10,6 +10,7 @@
 // *******************************************************************************************
 //
 //      Ctrl-Esc                Turn it off and on
+//      Ctrl-F12                Turbo, on or off
 //      Delete                  The console's RESET button. So is Backspace, unless the keyboard is BASIC's
 //
 //      A gamepad is a controller : the left stick or the pad is its eight ways, and the bottom button its trigger. The right stick turns the
@@ -30,7 +31,7 @@
 #define FULL_TURN       (96)
 #define DEAD            (64)                                                        // A stick this near its middle is there
 
-static volatile bool resetWanted = false,clearWanted = false;
+static volatile bool turboWanted = false,resetWanted = false,clearWanted = false;
 static const char *problem = "";
 
 static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {               // (This is in the keyboard's task.)
@@ -43,6 +44,7 @@ static void _KeyChanged(uint8_t code,uint8_t modifiers,bool isDown) {           
     if (code == KEY_DELETE || (code == KEY_BACKSPACE && CONGetKeys() != KEYS_BASIC)) clearWanted = true;
     CONKeyPressed(code,modifiers);
     if (code == KEY_ESC && (modifiers & CTRL)) resetWanted = true;
+    if (code == KEY_F12 && (modifiers & CTRL)) turboWanted = true;
 }
 
 void INPInitialise(void) { KBDSetKeyHandler(_KeyChanged); }
@@ -70,5 +72,6 @@ static void _Gamepad(int n,const HIDGAMEPAD *p) {
 void INPUpdate(void) {
     for (int i = 0;i < PADS;i++) _Gamepad(i,HIDReadGamepad(i));
     if (clearWanted) { clearWanted = false;MCHPressReset(); }
+    if (turboWanted) { turboWanted = false;MCHSetSpeed(MCHGetSpeed() == 0 ? MCH_NORMAL : 0); }
     if (resetWanted) { resetWanted = false;INPRestart(); }
 }
