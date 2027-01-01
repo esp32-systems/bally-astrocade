@@ -10,6 +10,6 @@ The Bally Astrocade, for the Olimex ESP32-P4-PC, Linux and Windows, by `/aux/sys
 - [x] Its tests, the comparison with MAME, and the documents.
 - [x] The Windows version, the same pictures in Wine as on Linux.
 - [x] On the board, at full speed.
-- [ ] Its repository, and version 1.0.
+- [x] Its repository, and version 1.0.
 
 `../todo.md` has what could come after.
