@@ -63,6 +63,7 @@ It needs a C compiler, CMake and SDL3. `build/astrocade --help` lists the option
 
 | | |
 | --- | --- |
+| `<file>` | Start this file, from anywhere on the PC. It can be before or after the options |
 | `-console <name>` | `1978`, `1977` or `library` : which ROM |
 | `-memory` | 44K more memory |
 | `-start <file>` | A cartridge on the storage |
