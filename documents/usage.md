@@ -6,7 +6,7 @@ It is a Bally Professional Arcade, or Astrocade : a Z80 at 1.79MHz, 160 x 102 pi
 
 1. Put a cartridge in, with F7, or leave it empty for Gunfight, Checkmate, the calculator and Scribbling, which are built in.
 2. Press the number of the game on the menu.
-3. Most ask how many players, or how long. Press a number, and then `=`, which is **Return on the numeric keypad**, or `=`.
+3. Most ask how many players, how hard, or how long. Press a number. If it waits, as it might have more digits, press `=`, which is also **Return on the numeric keypad**.
 4. To choose another, press the console's RESET button, which is **Delete** or **Backspace**.
 
 The knob and the trigger can choose too : turn it until the number is right, and pull the trigger.

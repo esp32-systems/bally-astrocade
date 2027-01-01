@@ -12,7 +12,8 @@
 //      Ctrl-Esc                Turn it off and on
 //      Delete                  The console's RESET button. So is Backspace, unless the keyboard is BASIC's
 //
-//      A gamepad is a controller : the left stick or the pad is its eight ways, and the bottom button its trigger. The right stick turns the knob, and so do
+//      A gamepad is a controller : the left stick or the pad is its eight ways, and the bottom button its trigger. The right stick turns the
+//      knob, and so do
 //      the shoulders.
 //
 

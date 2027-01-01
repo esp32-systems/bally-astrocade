@@ -20,8 +20,8 @@ Muncher, Galaxian, Astro Battle, Bally Pinball, Artillery Duel, Seawolf, Footbal
 
 ## On Windows
 
-@@WINE@@
+It was run with Wine. Galaxian, Muncher, Bally Pinball and Football, being played, had the same picture as on Linux, dot for dot.
 
 ## On the board
 
-Not yet.
+Full speed, with every field drawn : 60.0 a second. It takes about 9% of core 0. Galaxian was played there, and a line of BASIC typed, which worked.

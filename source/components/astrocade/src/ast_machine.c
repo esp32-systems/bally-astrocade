@@ -142,7 +142,7 @@ static void KEEPINRAM(_Magic)(uint16_t a,uint8_t data) {
     if (chip.how & MAGIC_EXPAND) data = _Expand(data);
     const uint8_t last = chip.last;
     chip.last = data;
-    if (chip.how & MAGIC_ROTATE) {                                                  // Four are kept, and the next four writes have them on their side.
+    if (chip.how & MAGIC_ROTATE) {                                                  // Four are kept. The next four writes have them on their side.
         const int n = chip.count++ & 7;
         if (n < 4) { chip.rotate[n] = data;return; }
         const int shift = 2 * (7 - n);

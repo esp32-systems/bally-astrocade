@@ -9,7 +9,8 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      A controller is a pistol grip with a trigger, and a knob on top that goes eight ways and also turns, through most of a circle. It stays where it
+//      A controller is a pistol grip with a trigger, and a knob on top that goes eight ways and also turns, through most of a circle. It stays
+//      where it
 //      is left. Turning it right makes its number less.
 //
 //                              First               Second
@@ -19,8 +20,10 @@
 //
 //      Gamepads (input.c) are the first to the fourth. control.py and -hold can hold them as well.
 //
-//      The keypad has 24 keys, in four columns. The PC's keyboard is either the calculator's keys, by what is on them, or what BASIC has them for : on that
-//      one of the four in the bottom row is pressed first, to choose what the next one is. Here a letter does both, one after the other. The words need
+//      The keypad has 24 keys, in four columns. The PC's keyboard is either the calculator's keys, by what is on them, or what BASIC has them for
+//      : on that
+//      one of the four in the bottom row is pressed first, to choose what the next one is. Here a letter does both, one after the other. The
+//      words need
 //      theirs, as BASIC doesn't know all of them by their letters : Ctrl and a letter here, or {RUN} in what is typed by -type.
 //
 
@@ -55,7 +58,8 @@ static const char letters[] = "UDLRT";                                          
 static const char keyLetters[COLUMNS_OF_KEYS][KEY_ROWS+1] = { "%/X-+=","DH963.","US8520","CR741E" };
 
 //
-//      What BASIC has on each key : on its own, and after GREEN, RED and BLUE. A space is none of them, but on its own key. '\n' is GO and '\b' is ERASE.
+//      What BASIC has on each key : on its own, and after GREEN, RED and BLUE. A space is none of them, but on its own key. '\n' is GO and '\b'
+//      is ERASE.
 //
 #define SHIFT_ROW       (5)
 static const char basicKeys[COLUMNS_OF_KEYS][SHIFT_ROW][5] = {
@@ -203,7 +207,7 @@ void CONUpdate(void) {
         uint8_t bits = heldKeys[column];
         if (type == KEYS_CALCULATOR) for (int row = 0;row < KEY_ROWS;row++) for (int i = 0;i < 2;i++)
             if (keyCodes[column][row][i] != 0 && KBDIsUSBKeyDown(keyCodes[column][row][i])) bits |= 1 << row;
-        for (int i = 0;i < holdCount;i++) if (holds[i].pad < 0 && holds[i].column == column && now >= holds[i].from && now < holds[i].to) bits |= holds[i].bits;
+        for (const HOLD *h = holds;h < holds + holdCount;h++) if (h->pad < 0 && h->column == column && now >= h->from && now < h->to) bits |= h->bits;
         keys[column] = bits;
     }
     if (CONIsTyping()) _TypeFrame();

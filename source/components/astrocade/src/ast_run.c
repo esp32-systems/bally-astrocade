@@ -9,7 +9,8 @@
 // *******************************************************************************************
 // *******************************************************************************************
 //
-//      It has 60.05 frames a second, and the display has 60. It isn't slowed to fit, as the tones would change with it. (From the Jupiter Ace's ace_run.c.)
+//      It has 60.05 frames a second, and the display has 60. It isn't slowed to fit, as the tones would change with it. (From the Jupiter Ace's
+//      ace_run.c.)
 //
 
 #include <stdlib.h>

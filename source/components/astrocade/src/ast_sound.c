@@ -18,7 +18,8 @@
 //          6       A's volume (0-3), and B's (4-7)
 //          7       The noise's volume (4-7), and how much of it changes the master counter (all of it)
 //
-//      The master counter counts the Z80's clocks. Each time that it runs out all three tones count one, and when one of those does it changes over. So
+//      The master counter counts the Z80's clocks. Each time that it runs out all three tones count one, and when one of those does it changes
+//      over. So
 //      a tone is clock / (2 * (master + 1) * (tone + 1)). Vibrato makes the master counter shorter and longer by turns, and noise does it at random.
 //      The noise is 15 bits that go round every 64 clocks.
 //
@@ -104,12 +105,28 @@ static int KEEPINRAM(_Master)(void) {
 }
 
 /**
+ * @brief      The noise's next state. The vibrato counts with it.
+ */
+static inline void _NextNoise(void) {
+    chip.noise = (chip.noise << 1) | (~((chip.noise >> 14) ^ (chip.noise >> 13)) & 1);
+    chip.noiseLeft = NOISE_CLOCKS;chip.vibrato++;
+}
+
+/**
  * @brief      Some clocks of it : its level, added up.
  */
 static float KEEPINRAM(_Run)(uint32_t clocks) {
     const uint8_t volumes[3] = { chip.reg[SOUND_AB_VOLUME] & 15,chip.reg[SOUND_AB_VOLUME] >> 4,chip.reg[SOUND_C_VOLUME] & 15 };
     const uint8_t noise = (chip.reg[SOUND_C_VOLUME] & 0x20) ? chip.reg[SOUND_NOISE] >> 4 : 0;
     uint32_t sum = 0;
+    //
+    //      When nothing is heard the tones can stand still. (When all the registers are 0 it would be every clock.)
+    //
+    if (volumes[0] + volumes[1] + volumes[2] + noise == 0) {
+        while ((int)clocks >= chip.noiseLeft) { clocks -= chip.noiseLeft;_NextNoise(); }
+        chip.noiseLeft -= clocks;
+        return 0.0f;
+    }
     for (int todo = clocks;todo > 0;) {
         int n = (todo < chip.left) ? todo : chip.left;
         if (chip.noiseLeft < n) n = chip.noiseLeft;
@@ -117,10 +134,7 @@ static float KEEPINRAM(_Run)(uint32_t clocks) {
         for (int i = 0;i < 3;i++) if (chip.isHigh[i]) level += volumes[i];
         sum += level * n;
         todo -= n;chip.left -= n;chip.noiseLeft -= n;
-        if (chip.noiseLeft == 0) {
-            chip.noise = (chip.noise << 1) | (~((chip.noise >> 14) ^ (chip.noise >> 13)) & 1);
-            chip.noiseLeft = NOISE_CLOCKS;chip.vibrato++;
-        }
+        if (chip.noiseLeft == 0) _NextNoise();
         if (chip.left == 0) {
             chip.left = _Master();
             for (int i = 0;i < 3;i++) if (--chip.count[i] == 0) { chip.isHigh[i] = !chip.isHigh[i];chip.count[i] = chip.reg[SOUND_A + i] + 1; }
