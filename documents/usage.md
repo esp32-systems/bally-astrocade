@@ -81,7 +81,7 @@ It needs a C compiler, CMake and SDL3. `build/astrocade --help` lists the option
 
 F7 lists them. RETURN starts one. A letter goes to the next name that starts with it. ESC closes the list. They are plain copies of the ROM, `.bin`, `.rom` or `.bal`. A file in red isn't one, and it says why.
 
-It looks in `/bally-astrocade` first. The last one chosen here is in again the next time, until "Take it out".
+It looks in `/software/bally-astrocade` first. The last one chosen here is in again the next time, until "Take it out".
 
 ## The emulator's own keys
 
@@ -95,7 +95,7 @@ It looks in `/bally-astrocade` first. The last one chosen here is in again the n
 
 ## The menu
 
-Arrow keys move and change, and RETURN chooses. The console stops while it is open. What you choose is kept in `astrocade.cfg`, which is in `/bally-astrocade` on the board.
+Arrow keys move and change, and RETURN chooses. The console stops while it is open. What you choose is kept in `astrocade.cfg`, which is in `/software/bally-astrocade` on the board.
 
 - **Console** : which ROM it has. It turns off and on when this changes. Those that there is no ROM for are missed out.
 - **Memory** : 4K, or 48K, as a box on the back gave it. It turns off and on.

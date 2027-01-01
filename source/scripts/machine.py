@@ -24,7 +24,7 @@ ROMS = "bally-astrocade"
 HAS = "try sound network profile regs load"
 REGISTERS = [ "AF","BC","DE","HL","IX","IY","SP","PC","AF'","BC'","DE'","HL'","I","R","IM","IFF" ]
 FLAGS = ("AF","SZ5H3PNC")
-START_DIRECTORY = "/bally-astrocade"
+START_DIRECTORY = "/software/bally-astrocade"
 LOAD_AT = None
 
 def Cartridge(link):
