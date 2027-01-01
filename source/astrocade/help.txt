@@ -14,7 +14,7 @@ Options :
   -dump <f>        save the 64K that the CPU sees
   -samples <f>     save the sound : 16 bit samples, two channels, 48000Hz
 
-Print Screen or F10 is the menu, F7 the cartridges, and Scroll Lock the debugger.
+Ctrl-F11 is the menu, and Scroll Lock the debugger.
 Delete or Backspace is the console's RESET, and Ctrl-Escape turns it off and on.
 The first controller is the arrows, Space for its trigger and Z X for its knob,
 and the second I J K L, ; and U O. The keypad is the keys with the same on them,

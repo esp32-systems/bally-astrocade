@@ -4,7 +4,7 @@ It is a Bally Professional Arcade, or Astrocade : a Z80 at 1.79MHz, 160 x 102 pi
 
 ## Playing
 
-1. Put a cartridge in, with "Cartridge" in the menu (Print Screen), or leave it empty for Gunfight, Checkmate, the calculator and Scribbling, which are built in.
+1. Put a cartridge in, with "Cartridge" in the menu (Ctrl-F11), or leave it empty for Gunfight, Checkmate, the calculator and Scribbling, which are built in.
 2. Press the number of the game on the menu.
 3. Most ask how many players, how hard, or how long. Press a number. If it waits, as it might have more digits, press `=`, which is also **Return on the numeric keypad**.
 4. To choose another, press the console's RESET button, which is **Delete** or **Backspace**.
@@ -88,7 +88,7 @@ It looks in `/software/bally-astrocade` first. The last one chosen here is in ag
 
 | | |
 | --- | --- |
-| Print Screen | The menu |
+| Ctrl-F11 | The menu |
 | Delete, Backspace | The console's RESET button |
 | Scroll Lock | The debugger |
 | Ctrl-F12 | Turbo : as fast as it will go, and back to normal |
@@ -121,7 +121,7 @@ It shows the registers, the program and memory. `LN` is the line of the picture 
 
 ## Controlling it from the PC
 
-`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. It copies files, starts cartridges, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
+`source/scripts/control.py` controls the emulator from a PC while it runs : the board, over its USB-C cable, or with `-r` the PC version, if that was started with `-control`. In the Windows and Linux downloads it is beside the emulator, as `control.py`, and needs Python 3. It copies files, starts cartridges, presses keys, takes pictures, reads and changes memory, and measures the speed. [control.md](control.md) has all its commands, as `-h` does.
 
 ```
 control.py shot   save the display, as shot.png
